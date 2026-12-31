@@ -3,120 +3,480 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mohammed Ayan — Senior DevOps & Platform Engineer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Mohammed Ayan — Senior DevOps &amp; Platform Engineer</title>
+  <meta name="description" content="Senior DevOps and Platform Engineer with 7+ years of experience in AWS, Kubernetes (EKS), Terraform, CI/CD, cloud security, observability, and GenAI platform automation." />
+  <meta name="author" content="Mohammed Ayan" />
+  <meta name="theme-color" content="#020617" />
+  <link rel="canonical" href="https://ayan189.github.io/" />
+
+  <!-- Open Graph / Social Previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ayan189.github.io/" />
+  <meta property="og:title" content="Mohammed Ayan — Senior DevOps &amp; Platform Engineer" />
+  <meta property="og:description" content="7+ years architecting resilient AWS and Kubernetes environments, Terraform automation, custom Claude (GenAI) platform tooling, and CI/CD pipelines." />
+  <meta property="og:site_name" content="Mohammed Ayan" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Mohammed Ayan — Senior DevOps &amp; Platform Engineer" />
+  <meta name="twitter:description" content="7+ years architecting resilient AWS and Kubernetes environments, Terraform automation, custom Claude (GenAI) platform tooling, and CI/CD pipelines." />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2338bdf8' font-family='system-ui,-apple-system,sans-serif' font-weight='700' font-size='28'%3EMA%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-hover: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-strong: #ffffff;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-solid: #0ea5e9;
+      --accent-solid-hover: #38bdf8;
+      --accent-tint: rgba(14, 165, 233, 0.1);
+      --accent-border: rgba(14, 165, 233, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background-color: rgba(14, 165, 233, 0.3);
+      color: var(--text-strong);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+      background-color: var(--accent-tint);
+      border: 1px solid var(--accent-border);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.25rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--text-strong);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .summary {
+      margin: 0;
+      max-width: 42rem;
+      color: var(--text-body);
+      line-height: 1.65;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 1rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-solid);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-solid-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-hover);
+      color: var(--text);
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: #334155;
+    }
+
+    /* Main & Sections */
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+
+    section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    h2 {
+      margin: 0;
+      padding-bottom: 0.5rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-strong);
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      margin: 0;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .grid-2-wide {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-2-wide {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Cards */
+    .card {
+      padding: 1rem 1.25rem;
+      border-radius: 0.75rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .expertise-card h3 {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .expertise-card p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-body);
+      line-height: 1.55;
+    }
+
+    /* Experience */
+    .experience-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .role-card {
+      padding: 1.25rem 1.5rem;
+      border-radius: 0.75rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .role-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.35rem 1rem;
+    }
+
+    .role-header h3 {
+      font-size: 1.075rem;
+      font-weight: 600;
+      color: var(--text-strong);
+    }
+
+    .role-company {
+      color: var(--accent);
+    }
+
+    .role-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Lists */
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      list-style: disc;
+      color: var(--text-body);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .bullet-list li::marker {
+      color: var(--text-muted);
+    }
+
+    .compact-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    /* Education */
+    .edu-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.35rem 1rem;
+    }
+
+    .edu-degree {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-strong);
+    }
+
+    .edu-school {
+      margin: 0.25rem 0 0;
+      font-size: 0.875rem;
+      color: var(--text-body);
+    }
+
+    .edu-languages {
+      margin: 0.65rem 0 0;
+      font-size: 0.825rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased selection:bg-sky-500/30">
-  <div class="max-w-4xl mx-auto px-6 py-16 space-y-16">
+<body>
+  <div class="container">
 
     <!-- Hero -->
-    <header class="space-y-5">
-      <div class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-sky-500/10 text-sky-400 border border-sky-500/20">
-        New Delhi, India · Available for Remote / Hybrid Roles
+    <header class="hero">
+      <div class="badge">
+        New Delhi, India <span aria-hidden="true">·</span> Available for Remote / Hybrid Roles
       </div>
-      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white">
-        Mohammed Ayan
-      </h1>
-      <p class="text-xl text-sky-400 font-medium">
-        Senior DevOps &amp; Platform Engineer
+      <h1>Mohammed Ayan</h1>
+      <p class="subtitle">Senior DevOps &amp; Platform Engineer</p>
+      <p class="summary">
+        7+ years architecting resilient AWS and Kubernetes environments, Terraform infrastructure automation, custom Claude (GenAI) platform tooling, cloud security (AWS Organizations &amp; SCPs), multi-account network connectivity, and robust CI/CD pipelines—maintaining 99.99% availability for systems handling 19M+ monthly requests.
       </p>
-      <p class="text-slate-300 leading-relaxed max-w-2xl">
-        7+ years architecting resilient AWS and Kubernetes environments, Terraform infrastructure automation, custom Claude (GenAI) platform tooling, and robust CI/CD pipelines—maintaining 99.99% availability for systems handling 19M+ monthly requests.
-      </p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a href="mailto:mohammedayan189@gmail.com" class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition">Email Me</a>
-        <a href="https://linkedin.com/in/mohammed-ayan-007434190" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 font-medium text-sm border border-slate-700 transition">LinkedIn</a>
-        <a href="https://github.com/Ayan189" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 font-medium text-sm border border-slate-700 transition">GitHub</a>
+      <div class="cta-row">
+        <a href="mailto:mohammedayan189@gmail.com" class="btn btn-primary">Email Me</a>
+        <a href="https://www.linkedin.com/in/mohammed-ayan-007434190" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+        <a href="https://github.com/Ayan189" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
       </div>
     </header>
 
-    <!-- Core Expertise -->
-    <section class="space-y-5">
-      <h2 class="text-2xl font-semibold text-white border-b border-slate-800 pb-2">Core Expertise</h2>
-      <div class="grid sm:grid-cols-2 gap-4 text-sm">
-        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-          <h3 class="font-semibold text-sky-400 mb-1">Cloud &amp; Orchestration</h3>
-          <p class="text-slate-300">AWS (EKS, RDS Aurora, ElastiCache, S3, CloudFront, Route 53, ALB, ECR, Organizations, SCPs), MongoDB Atlas, Kubernetes, Helm, Karpenter, HPA, Docker, Cluster Autoscaler</p>
+    <main>
+      <!-- Core Expertise -->
+      <section aria-labelledby="expertise-heading">
+        <h2 id="expertise-heading">Core Expertise</h2>
+        <div class="grid-2">
+          <div class="card expertise-card">
+            <h3>Cloud Platforms</h3>
+            <p>AWS (EKS, RDS Aurora, ElastiCache, S3, CloudFront, Route 53, ALB, ECR, Organizations, SCPs, IAM, SNS), MongoDB Atlas</p>
+          </div>
+          <div class="card expertise-card">
+            <h3>Containers &amp; Orchestration</h3>
+            <p>Kubernetes (EKS), Helm, Karpenter, HPA, Docker, Cluster Autoscaler</p>
+          </div>
+          <div class="card expertise-card">
+            <h3>IaC &amp; Automation</h3>
+            <p>Terraform, Ansible, Python (Boto3), Bash, Jenkins Groovy, Custom Claude Plugins &amp; Skills</p>
+          </div>
+          <div class="card expertise-card">
+            <h3>CI/CD &amp; Platform Engineering</h3>
+            <p>GitHub Actions (Self-hosted runners), GitHub Copilot, Jenkins, SonarCloud, Automated Deployment Pipelines</p>
+          </div>
+          <div class="card expertise-card">
+            <h3>Observability &amp; Reliability</h3>
+            <p>Prometheus, Grafana, ELK/EFK Stack, Elastic APM, Sumo Logic, CloudWatch, Alertmanager, Opsgenie, Kubecost (FinOps)</p>
+          </div>
+          <div class="card expertise-card">
+            <h3>Security &amp; Governance</h3>
+            <p>AWS Organizations, SCPs, IAM, Secret Management, Encryption Controls, Compliance Automation</p>
+          </div>
         </div>
-        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-          <h3 class="font-semibold text-sky-400 mb-1">IaC &amp; Automation</h3>
-          <p class="text-slate-300">Terraform, Ansible, Python (Boto3), Bash, Jenkins Groovy, Custom Claude Plugins &amp; Skills</p>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-          <h3 class="font-semibold text-sky-400 mb-1">CI/CD &amp; Security</h3>
-          <p class="text-slate-300">GitHub Actions (Self-hosted runners), GitHub Copilot, Jenkins, SonarCloud, Secret Management, Compliance Automation</p>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-          <h3 class="font-semibold text-sky-400 mb-1">Observability &amp; FinOps</h3>
-          <p class="text-slate-300">Prometheus, Grafana, ELK/EFK Stack, Elastic APM, Sumo Logic, CloudWatch, Alertmanager, Opsgenie, Kubecost</p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Experience & Impact -->
-    <section class="space-y-6">
-      <h2 class="text-2xl font-semibold text-white border-b border-slate-800 pb-2">Experience</h2>
+      <!-- Experience -->
+      <section aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <div class="experience-list">
 
-      <div class="space-y-2 p-5 rounded-xl bg-slate-900 border border-slate-800">
-        <div class="flex flex-wrap justify-between gap-2">
-          <h3 class="text-lg font-semibold text-white">Senior Software Engineer - DevOps · <span class="text-sky-400">Trajector</span></h3>
-          <span class="text-sm text-slate-400">Sep 2024 – Present · Gurgaon (Hybrid)</span>
+          <article class="role-card">
+            <div class="role-header">
+              <h3>Senior Software Engineer - DevOps <span aria-hidden="true">·</span> <span class="role-company">Trajector</span></h3>
+              <span class="role-meta">Sep 2024 – Present · Gurgaon (Hybrid)</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Built custom Claude plugins and skills to automate Terraform workflows for self-service AWS account provisioning, VPC network connectivity, and cross-account EventBridge routing; leveraged GitHub Copilot and GenAI tooling to boost developer productivity.</li>
+              <li>Architected high-traffic AWS infrastructure with Terraform, including RDS Aurora (PostgreSQL), MongoDB Atlas, ElastiCache (Redis), S3, CloudFront, and Route 53.</li>
+              <li>Managed production EKS clusters using Helm charts and Karpenter for intelligent node provisioning, with Kubecost (FinOps) driving cloud cost optimization.</li>
+              <li>Designed GitHub Actions CI/CD pipelines integrating SonarCloud for static analysis, security vulnerability scanning, and automated code quality gates.</li>
+              <li>Built monitoring, logging, and incident response stacks with Grafana, Prometheus, Sumo Logic, ELK/EFK, Elastic APM, Alertmanager, Opsgenie, and AWS SNS.</li>
+            </ul>
+          </article>
+
+          <article class="role-card">
+            <div class="role-header">
+              <h3>Software Engineer - DevOps <span aria-hidden="true">·</span> <span class="role-company">Simpplr</span></h3>
+              <span class="role-meta">Jul 2022 – Aug 2024 · Gurgaon (Remote)</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Managed enterprise-scale AWS governance using Organizations, Service Control Policies (SCPs), and tag policies to enforce security and compliance.</li>
+              <li>Orchestrated complex EKS setups via Terraform, including AWS EFS/EBS CSI controllers, add-ons, and PersistentVolume (PV/PVC) management and migrations.</li>
+              <li>Implemented Karpenter autoscaling and Kubecost visibility for cost-optimized node provisioning and granular resource tracking.</li>
+              <li>Deployed self-hosted GitHub Actions runners on Kubernetes and automated manual AWS workflows using Python (Boto3), Bash, and Jenkins Groovy.</li>
+              <li>Identified cloud-specific threats and partnered with development teams to remediate security vulnerabilities.</li>
+            </ul>
+          </article>
+
+          <article class="role-card">
+            <div class="role-header">
+              <h3>Junior Associate IT - DevOps <span aria-hidden="true">·</span> <span class="role-company">Unthinkable</span></h3>
+              <span class="role-meta">Jan 2020 – Jul 2022 · Gurgaon (On-site)</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Maintained a 99.99% SLA with zero downtime for applications serving 19M+ monthly requests using AWS ALB, Route 53, HPA, and Cluster Autoscaler.</li>
+              <li>Managed Docker and AWS ECR lifecycle policies alongside MySQL, MariaDB, PostgreSQL, and MongoDB databases across cloud and on-premise environments.</li>
+              <li>Engineered automated Jenkins pipelines with Slack and Email notifications using Shell/Bash scripting, and established baseline monitoring with Prometheus, Grafana, and ELK/EFK.</li>
+              <li>Collaborated with development teams to implement encryption, access controls, and data masking to protect sensitive data.</li>
+            </ul>
+          </article>
+
         </div>
-        <ul class="list-disc list-inside text-slate-300 text-sm space-y-1.5 pt-1">
-          <li>Built custom Claude plugins and skills to automate Terraform workflows for AWS account provisioning, VPC connectivity, and cross-account EventBridge routing.</li>
-          <li>Architected high-traffic AWS infrastructure with Terraform (RDS Aurora PostgreSQL, MongoDB Atlas, ElastiCache Redis, CloudFront, Route 53).</li>
-          <li>Managed production EKS clusters using Helm and Karpenter, with Kubecost for FinOps cloud cost optimization.</li>
-          <li>Built CI/CD pipelines via GitHub Actions with SonarCloud quality gates, plus observability via Grafana, Prometheus, Sumo Logic, ELK/EFK, and Elastic APM.</li>
-        </ul>
-      </div>
+      </section>
 
-      <div class="space-y-2 p-5 rounded-xl bg-slate-900 border border-slate-800">
-        <div class="flex flex-wrap justify-between gap-2">
-          <h3 class="text-lg font-semibold text-white">Software Engineer - DevOps · <span class="text-sky-400">Simpplr</span></h3>
-          <span class="text-sm text-slate-400">Jul 2022 – Aug 2024 · Gurgaon (Remote)</span>
+      <!-- Certifications & Awards -->
+      <section aria-label="Certifications and Awards" class="grid-2-wide">
+        <div class="compact-section">
+          <h2 id="certifications-heading">Certifications</h2>
+          <ul class="bullet-list" aria-labelledby="certifications-heading">
+            <li>CKA: Certified Kubernetes Administrator</li>
+            <li>AWS Certified Solutions Architect – Associate</li>
+            <li>HashiCorp Certified: Terraform Associate (002)</li>
+          </ul>
         </div>
-        <ul class="list-disc list-inside text-slate-300 text-sm space-y-1.5 pt-1">
-          <li>Enforced enterprise AWS governance using Organizations, SCPs, and tag policies.</li>
-          <li>Orchestrated EKS clusters via Terraform, including EFS/EBS CSI controllers, Karpenter autoscaling, and Kubecost visibility.</li>
-          <li>Deployed self-hosted GitHub Actions runners on Kubernetes and automated workflows with Python (Boto3), Bash, and Jenkins Groovy.</li>
-        </ul>
-      </div>
-
-      <div class="space-y-2 p-5 rounded-xl bg-slate-900 border border-slate-800">
-        <div class="flex flex-wrap justify-between gap-2">
-          <h3 class="text-lg font-semibold text-white">Junior Associate IT - DevOps · <span class="text-sky-400">Unthinkable</span></h3>
-          <span class="text-sm text-slate-400">Jan 2020 – Jul 2022 · Gurgaon (On-site)</span>
+        <div class="compact-section">
+          <h2 id="awards-heading">Awards</h2>
+          <ul class="bullet-list" aria-labelledby="awards-heading">
+            <li>Owner's Mindset Award (2026) — Trajector</li>
+            <li>DevOps Dynamo Award (2025) — Trajector</li>
+            <li>Super Squad Award (2023) — Simpplr</li>
+            <li>Process Orienter's Award (2022) — Unthinkable</li>
+          </ul>
         </div>
-        <ul class="list-disc list-inside text-slate-300 text-sm space-y-1.5 pt-1">
-          <li>Maintained a 99.99% SLA for applications serving 19M+ monthly requests using AWS ALB, Route 53, HPA, and Cluster Autoscaler.</li>
-          <li>Managed Docker/ECR pipelines, MySQL/MariaDB/PostgreSQL/MongoDB databases, and baseline monitoring with Prometheus, Grafana, and ELK/EFK.</li>
-        </ul>
-      </div>
-    </section>
+      </section>
 
-    <!-- Certifications & Awards -->
-    <section class="grid sm:grid-cols-2 gap-8">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-semibold text-white border-b border-slate-800 pb-2">Certifications</h2>
-        <ul class="text-slate-300 text-sm space-y-2">
-          <li>• CKA: Certified Kubernetes Administrator</li>
-          <li>• AWS Certified Solutions Architect – Associate</li>
-          <li>• HashiCorp Certified: Terraform Associate (002)</li>
-        </ul>
-      </div>
-      <div class="space-y-3">
-        <h2 class="text-2xl font-semibold text-white border-b border-slate-800 pb-2">Awards</h2>
-        <ul class="text-slate-300 text-sm space-y-2">
-          <li>• Owner's Mindset Award (2026) — Trajector</li>
-          <li>• DevOps Dynamo Award (2025) — Trajector</li>
-          <li>• Super Squad Award (2023) — Simpplr</li>
-          <li>• Process Orienter's Award (2022) — Unthinkable</li>
-        </ul>
-      </div>
-    </section>
+      <!-- Education -->
+      <section aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <div class="card">
+          <div class="edu-row">
+            <h3 class="edu-degree">Bachelor of Engineering, Computer Science</h3>
+            <span class="role-meta">2016 – 2020</span>
+          </div>
+          <p class="edu-school">Acropolis Technical Campus</p>
+          <p class="edu-languages">Languages: English, Hindi</p>
+        </div>
+      </section>
+    </main>
 
-    <footer class="pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
-      © 2027 Mohammed Ayan · Built for GitHub Pages
+    <footer>
+      © 2027 Mohammed Ayan <span aria-hidden="true">·</span>
+      <a href="https://github.com/Ayan189/Ayan189.github.io" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
     </footer>
   </div>
 </body>
